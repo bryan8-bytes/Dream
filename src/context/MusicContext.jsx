@@ -7,7 +7,7 @@ export const useMusic = () => useContext(MusicContext);
 export const MusicProvider = ({ children }) => {
   const [songs, setSongs] = useState(() => {
     try {
-      const saved = localStorage.getItem('dream_playlist_v4');
+      const saved = localStorage.getItem('dream_playlist_v6');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -21,7 +21,9 @@ export const MusicProvider = ({ children }) => {
       { id: 1, title: 'Green Day - 21 Guns', url: 'https://www.youtube.com/watch?v=r00ikilDxW4' },
       { id: 2, title: 'Bullet For My Valentine - Waking The Demon', url: 'https://www.youtube.com/watch?v=q2I0ulTZWXA' },
       { id: 3, title: 'Avril Lavigne - Complicated', url: 'https://www.youtube.com/watch?v=5eGbnVlRcRg' },
-      { id: 4, title: 'Siinamota - Young Girl A', url: 'https://www.youtube.com/watch?v=B5s7191duYc' }
+      { id: 4, title: 'Siinamota - Young Girl A', url: 'https://www.youtube.com/watch?v=B5s7191duYc' },
+      { id: 5, title: 'Machine Gun Kelly ft. Bring Me The Horizon - maybe', url: 'https://www.youtube.com/watch?v=BDnldThOAhw' },
+      { id: 6, title: 'Three Days Grace - Never Too Late', url: 'https://www.youtube.com/watch?v=lL2ZwXj1tXM' }
     ];
   });
 
@@ -51,7 +53,7 @@ export const MusicProvider = ({ children }) => {
   }, [songs, currentSong]);
 
   useEffect(() => {
-    localStorage.setItem('dream_playlist_v4', JSON.stringify(songs));
+    localStorage.setItem('dream_playlist_v6', JSON.stringify(songs));
   }, [songs]);
 
   useEffect(() => {
